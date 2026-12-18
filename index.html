@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marco Reyes | Senior Automotive Sales Consultant — Micro-Showroom</title>
+
+  <!-- Google Fonts: Inter & Space Grotesk for Luxury Automotive Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07090D',
+            carbon: '#0F131A',
+            slateCard: '#141923',
+            gold: {
+              400: '#F5C469',
+              500: '#E5A93B',
+              600: '#C98A1C',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Luxury Automotive Styling & Animations */
+    body {
+      background-color: #07090D;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Spotlight Glow */
+    .ambient-glow {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(229, 169, 59, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 50% 80%, rgba(229, 169, 59, 0.07), transparent 45%);
+    }
+
+    /* Glassmorphism Panel */
+    .glass {
+      background: rgba(20, 25, 35, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-gold {
+      background: linear-gradient(145deg, rgba(229, 169, 59, 0.12), rgba(20, 25, 35, 0.85));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(229, 169, 59, 0.3);
+    }
+
+    /* Metallic Gold Text Gradient */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FFF3D1 0%, #F5C469 45%, #C98A1C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Card Hover Glow & Lift */
+    .car-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .car-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(229, 169, 59, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px -8px rgba(229, 169, 59, 0.25);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].luxury-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+    input[type="range"].luxury-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F5C469, #C98A1C);
+      border: 2px solid #07090D;
+      box-shadow: 0 0 14px rgba(229, 169, 59, 0.65);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].luxury-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Hide scrollbar for horizontal gallery */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="ambient-glow min-h-screen pb-24 md:pb-0">
+
+  <!-- Top Minimal Navigation Bar -->
+  <header class="sticky top-0 z-40 glass border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-obsidian font-display font-bold text-lg shadow-lg shadow-gold-500/20">
+          M
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-semibold text-sm sm:text-base tracking-wide block">MARCO REYES</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold-400 block">Apex Motors Laguna</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-gray-300">
+        <a href="#showroom" class="hover:text-gold-400 transition">Showroom</a>
+        <a href="#calculator" class="hover:text-gold-400 transition">Calculator</a>
+        <a href="#releases" class="hover:text-gold-400 transition">Recent Releases</a>
+        <button onclick="openLeadModal()" class="px-4 py-2 rounded-full bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-semibold text-xs uppercase tracking-wider hover:brightness-110 transition shadow-lg shadow-gold-500/20">
+          Book Test Drive
+        </button>
+      </nav>
+
+      <!-- Mobile Quick Save Contact -->
+      <button onclick="downloadVCard()" class="md:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold-500/40 text-gold-400 text-xs font-medium bg-gold-500/10">
+        <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+        Save Card
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 space-y-20">
+
+    <!-- 1. HERO & DIGITAL BUSINESS CARD HEADER -->
+    <section class="relative">
+      <div class="glass-gold rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <!-- Subtle decorative diagonal shine -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <!-- Agent Avatar & Identity -->
+          <div class="lg:col-span-7 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-6">
+            <div class="relative shrink-0">
+              <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl p-1 bg-gradient-to-br from-gold-400 via-gold-600 to-slate-700 shadow-2xl shadow-gold-500/20">
+                <img
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+                  onerror="this.src='https://placehold.co/320x320/141923/F5C469?text=MR'"
+                  alt="Marco Reyes - Senior Automotive Sales Consultant"
+                  class="w-full h-full object-cover rounded-[14px]"
+                />
+              </div>
+              <span class="absolute -bottom-2 -right-2 bg-emerald-500 text-obsidian text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-lg border-2 border-obsidian">
+                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                ONLINE
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] uppercase tracking-widest text-gold-400 font-medium">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5 text-gold-400"></i>
+                Apex Motors Laguna • Independent Consultant
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">
+                Marco <span class="text-gold-gradient">Reyes</span>
+              </h1>
+              <p class="text-gray-300 text-sm sm:text-base max-w-lg leading-relaxed">
+                Senior Automotive Sales Consultant helping Calamba & South Luzon buyers get <strong class="text-white">fast bank approval</strong>, transparent all-in promos, and hassle-free unit release.
+              </p>
+
+              <!-- Animated Stats Row -->
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-6 pt-2">
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-white flex items-baseline gap-0.5">
+                    <span class="counter" data-target="184">0</span><span class="text-gold-400">+</span>
+                  </div>
+                  <div class="text-[11px] uppercase tracking-wider text-gray-400">Units Released</div>
+                </div>
+                <div class="w-px h-8 bg-white/10"></div>
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-1">
+                    4.9 <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                  </div>
+                  <div class="text-[11px] uppercase tracking-wider text-gray-400">Client Rating</div>
+                </div>
+                <div class="w-px h-8 bg-white/10 hidden sm:block"></div>
+                <div class="hidden sm:block">
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-white">
+                    <span class="counter" data-target="48">0</span><span class="text-sm text-gold-400 ml-0.5">hrs</span>
+                  </div>
+                  <div class="text-[11px] uppercase tracking-wider text-gray-400">Avg. Approval</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Digital Business Card One-Tap Actions -->
+          <div class="lg:col-span-5 glass rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between text-xs text-gray-400 border-b border-white/10 pb-3">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+                Calamba City, Laguna
+              </span>
+              <span>Mon–Sun • 8AM–7PM</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <a href="tel:+639175550192" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition text-xs font-medium">
+                <i data-lucide="phone-call" class="w-4 h-4 text-emerald-400"></i>
+                Call
+              </a>
+              <a href="viber://chat?number=%2B639175550192" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition text-xs font-medium">
+                <i data-lucide="message-circle" class="w-4 h-4 text-purple-400"></i>
+                Viber
+              </a>
+              <a href="https://wa.me/639175550192?text=Hi%20Marco!%20I%20saw%20your%20digital%20showroom%20and%20would%20like%20to%20inquire." target="_blank" rel="noopener" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition text-xs font-medium">
+                <i data-lucide="send" class="w-4 h-4 text-green-400"></i>
+                WhatsApp
+              </a>
+              <a href="sms:+639175550192" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition text-xs font-medium">
+                <i data-lucide="message-square" class="w-4 h-4 text-sky-400"></i>
+                SMS
+              </a>
+              <a href="https://m.me/marcoreyesauto" target="_blank" rel="noopener" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition text-xs font-medium">
+                <i data-lucide="messages-square" class="w-4 h-4 text-blue-400"></i>
+                Messenger
+              </a>
+              <button onclick="openLeadModal()" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 transition text-xs font-semibold text-gold-400">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                Test Drive
+              </button>
+            </div>
+
+            <button onclick="downloadVCard()" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-semibold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition shadow-lg shadow-gold-500/25 active:scale-[0.99]">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Save Contact Card (.vcf)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE UNIT SHOWROOM -->
+    <section id="showroom" class="space-y-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Interactive Micro-Showroom</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Featured <span class="text-gold-gradient">2026 Lineup</span></h2>
+          <p class="text-gray-400 text-sm mt-1">Tap a color swatch to preview finish, or calculate your monthly payment instantly.</p>
+        </div>
+
+        <!-- Filter Pills -->
+        <div id="filterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button data-filter="All" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-gold-500 text-obsidian shadow-lg shadow-gold-500/20 transition">All Units</button>
+          <button data-filter="Sedan" class="filter-btn px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap glass text-gray-300 hover:text-white transition">Sedan</button>
+          <button data-filter="SUV" class="filter-btn px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap glass text-gray-300 hover:text-white transition">SUV</button>
+          <button data-filter="Pickup" class="filter-btn px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap glass text-gray-300 hover:text-white transition">Pickup</button>
+          <button data-filter="MPV" class="filter-btn px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap glass text-gray-300 hover:text-white transition">MPV</button>
+        </div>
+      </div>
+
+      <!-- Vehicle Cards Grid -->
+      <div id="vehicleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE PAYMENT / AMORTIZATION CALCULATOR -->
+    <section id="calculator" class="reveal">
+      <div class="glass-gold rounded-3xl p-6 sm:p-10">
+        <div class="mb-8">
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Instant Financing Estimator</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Amortization <span class="text-gold-gradient">Calculator</span></h2>
+          <p class="text-gray-400 text-sm mt-1">Estimate your monthly payment in Philippine Peso (₱) before visiting the showroom.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Controls -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Vehicle Select & Custom SRP -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="calcVehicle" class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Select Vehicle</label>
+                <select id="calcVehicle" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400 transition">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+              <div>
+                <label for="calcPrice" class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Unit SRP (₱)</label>
+                <input id="calcPrice" type="number" min="300000" max="15000000" step="10000" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400 transition font-display" />
+              </div>
+            </div>
+
+            <!-- Downpayment % Slider -->
+            <div class="glass rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="dpSlider" class="text-xs uppercase tracking-wider text-gray-300 font-medium">Downpayment Percentage</label>
+                <span id="dpPercentLabel" class="font-display text-lg font-bold text-gold-400">20%</span>
+              </div>
+              <input id="dpSlider" type="range" min="15" max="50" step="5" value="20" class="luxury-slider w-full" />
+              <div class="flex justify-between text-[11px] text-gray-500 font-medium">
+                <span>15%</span><span>20%</span><span>25%</span><span>30%</span><span>35%</span><span>40%</span><span>45%</span><span>50%</span>
+              </div>
+            </div>
+
+            <!-- Loan Term Pills -->
+            <div class="space-y-2.5">
+              <label class="block text-xs uppercase tracking-wider text-gray-400">Loan Term</label>
+              <div class="grid grid-cols-3 gap-3">
+                <button type="button" data-term="36" class="term-btn py-3 rounded-xl glass text-sm font-semibold text-gray-300 hover:text-white transition">36 Months</button>
+                <button type="button" data-term="48" class="term-btn py-3 rounded-xl glass text-sm font-semibold text-gray-300 hover:text-white transition">48 Months</button>
+                <button type="button" data-term="60" class="term-btn py-3 rounded-xl bg-gold-500 text-obsidian text-sm font-bold shadow-lg shadow-gold-500/20 transition">60 Months</button>
+              </div>
+            </div>
+
+            <!-- Optional All-In Freebies Toggle -->
+            <label class="flex items-center justify-between glass rounded-2xl p-4 cursor-pointer hover:border-gold-500/30 transition">
+              <div class="pr-4">
+                <div class="text-sm font-semibold text-white">Include All-In Freebies</div>
+                <div class="text-xs text-gray-400">1st Yr. Comprehensive Insurance, 3-Yr. LTO, Chattel Mortgage (~₱48,000 est.)</div>
+              </div>
+              <div class="relative shrink-0">
+                <input id="allInToggle" type="checkbox" checked class="sr-only peer" />
+                <div class="w-12 h-7 bg-white/15 rounded-full peer-checked:bg-gold-500 transition"></div>
+                <div class="absolute top-1 left-1 w-5 h-5 bg-white rounded-full transition peer-checked:translate-x-5"></div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Live Calculation Output Card -->
+          <div class="lg:col-span-5 glass rounded-2xl p-6 sm:p-7 space-y-6 border border-gold-500/25">
+            <div class="text-center pb-5 border-b border-white/10">
+              <div class="text-xs uppercase tracking-[0.2em] text-gray-400">Estimated Monthly Amortization</div>
+              <div id="outMonthly" class="font-display text-4xl sm:text-5xl font-bold text-gold-gradient mt-2 tracking-tight">₱0</div>
+              <div id="outSubNote" class="text-[11px] text-gray-400 mt-1">for 60 months • est. 9.8% p.a. add-on rate</div>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-400">Total Downpayment / Cash-Out</span>
+                <span id="outDP" class="font-display font-semibold text-white">₱0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">Amount Financed (Loan)</span>
+                <span id="outLoan" class="font-display font-semibold text-white">₱0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">All-In Package</span>
+                <span id="outFreebies" class="font-medium text-emerald-400">Included (FREE Promo)</span>
+              </div>
+            </div>
+
+            <button onclick="sendQuoteToAgent()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition shadow-lg shadow-gold-500/25 active:scale-[0.99]">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Send This Quote to Marco
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SOCIAL PROOF / RECENTLY RELEASED UNITS GALLERY -->
+    <section id="releases" class="space-y-6 reveal">
+      <div class="flex items-end justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Verified Deliveries</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Recently <span class="text-gold-gradient">Released Units</span></h2>
+        </div>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs text-gray-400">
+          <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-gold-400"></i> Swipe to browse
+        </span>
+      </div>
+
+      <div class="flex lg:grid lg:grid-cols-3 gap-5 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory">
+        <!-- Delivery Card 1 -->
+        <article class="min-w-[82%] sm:min-w-[46%] lg:min-w-0 snap-center glass rounded-2xl overflow-hidden car-card">
+          <div class="relative h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/141923/F5C469?text=Released+Unit'" alt="Released SUV" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-500 text-obsidian text-[10px] font-bold uppercase tracking-wider">Released in 3 Days</span>
+          </div>
+          <div class="p-5 space-y-2.5">
+            <div class="flex items-center justify-between text-xs text-gray-400">
+              <span>Nov 2026 • Sta. Rosa, Laguna</span>
+              <span class="flex text-gold-400">★★★★★</span>
+            </div>
+            <h3 class="font-display font-semibold text-base">Apex Terra XLS 4x2 AT</h3>
+            <p class="text-xs text-gray-300 leading-relaxed">"Super smooth process! Marco handled our bank approval while we were at work and delivered the unit right to our home."</p>
+            <div class="text-xs font-medium text-gold-400 pt-1">— Engr. Paolo & Denise M.</div>
+          </div>
+        </article>
+
+        <!-- Delivery Card 2 -->
+        <article class="min-w-[82%] sm:min-w-[46%] lg:min-w-0 snap-center glass rounded-2xl overflow-hidden car-card">
+          <div class="relative h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/141923/F5C469?text=Released+Unit'" alt="Released Sedan" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-gold-500 text-obsidian text-[10px] font-bold uppercase tracking-wider">Bank Approved</span>
+          </div>
+          <div class="p-5 space-y-2.5">
+            <div class="flex items-center justify-between text-xs text-gray-400">
+              <span>Dec 2026 • Calamba City</span>
+              <span class="flex text-gold-400">★★★★★</span>
+            </div>
+            <h3 class="font-display font-semibold text-base">Velox RS Turbo CVT</h3>
+            <p class="text-xs text-gray-300 leading-relaxed">"First-time buyer here. Zero hidden charges and exactly the monthly payment quoted on his calculator!"</p>
+            <div class="text-xs font-medium text-gold-400 pt-1">— Camille T.</div>
+          </div>
+        </article>
+
+        <!-- Delivery Card 3 -->
+        <article class="min-w-[82%] sm:min-w-[46%] lg:min-w-0 snap-center glass rounded-2xl overflow-hidden car-card">
+          <div class="relative h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/141923/F5C469?text=Released+Unit'" alt="Released Pickup" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-sky-400 text-obsidian text-[10px] font-bold uppercase tracking-wider">All-In Low DP</span>
+          </div>
+          <div class="p-5 space-y-2.5">
+            <div class="flex items-center justify-between text-xs text-gray-400">
+              <span>Dec 2026 • Biñan, Laguna</span>
+              <span class="flex text-gold-400">★★★★★</span>
+            </div>
+            <h3 class="font-display font-semibold text-base">Titan Haul 4x4 AT</h3>
+            <p class="text-xs text-gray-300 leading-relaxed">"Best trade-in value and fastest release. Highly recommended for business owners looking for fleet units."</p>
+            <div class="text-xs font-medium text-gold-400 pt-1">— Mark & JR Enterprises</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. COMPLIANCE DISCLAIMER FOOTER -->
+  <footer class="mt-20 border-t border-white/10 bg-carbon/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-4 text-center sm:text-left">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="font-display font-semibold text-sm text-white">Marco Reyes <span class="text-gold-400">• Automotive Sales Consultant</span></div>
+        <div class="flex items-center gap-4 text-xs text-gray-400">
+          <a href="#showroom" class="hover:text-white transition">Showroom</a>
+          <a href="#calculator" class="hover:text-white transition">Calculator</a>
+          <button onclick="openLeadModal()" class="hover:text-white transition">Book Test Drive</button>
+        </div>
+      </div>
+      <p class="text-[11px] text-gray-500 leading-relaxed max-w-4xl">
+        <strong>Disclaimer:</strong> Independent Sales Consultant Portfolio. Prices, promos, and financing terms are indicative and subject to final bank approval and dealership confirmation. Not an official manufacturer website.
+      </p>
+    </div>
+  </footer>
+
+  <!-- 6. STICKY MOBILE BOTTOM ACTION BAR -->
+  <div class="md:hidden fixed bottom-3 left-3 right-3 z-40 glass rounded-2xl p-2 grid grid-cols-3 gap-2 shadow-2xl border border-gold-500/30">
+    <a href="tel:+639175550192" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/5 text-white text-xs font-semibold">
+      <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
+      Call
+    </a>
+    <a href="#calculator" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/5 text-white text-xs font-semibold">
+      <i data-lucide="calculator" class="w-4 h-4 text-gold-400"></i>
+      Calculate
+    </a>
+    <button onclick="openLeadModal()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian text-xs font-bold">
+      <i data-lucide="calendar" class="w-4 h-4"></i>
+      Test Drive
+    </button>
+  </div>
+
+  <!-- 5. DIRECT LEAD CAPTURE / BOOK A TEST DRIVE MODAL -->
+  <div id="leadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-gold rounded-3xl w-full max-w-lg p-6 sm:p-8 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button onclick="closeLeadModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-300 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Form View -->
+      <div id="leadFormView" class="space-y-5">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Fast Priority Response</span>
+          <h3 class="font-display text-2xl font-bold mt-1">Book a Test Drive / Quote</h3>
+          <p class="text-xs text-gray-400 mt-1">Fill out the details below to generate a ready-to-send inquiry.</p>
+        </div>
+
+        <form id="leadForm" class="space-y-4">
+          <div>
+            <label class="block text-xs text-gray-300 mb-1.5">Full Name *</label>
+            <input id="leadName" required type="text" placeholder="e.g., Juan Dela Cruz" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1.5">Mobile Number *</label>
+              <input id="leadPhone" required type="tel" placeholder="0917 XXX XXXX" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1.5">Preferred Date</label>
+              <input id="leadDate" type="date" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1.5">Preferred Unit</label>
+              <select id="leadUnit" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1.5">Payment Mode</label>
+              <select id="leadPayment" class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400">
+                <option value="Financing">In-House / Bank Financing</option>
+                <option value="Cash">Spot Cash</option>
+                <option value="Bank P.O.">Bank P.O.</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-300 mb-1.5">Notes / Quote Summary (Optional)</label>
+            <textarea id="leadNotes" rows="2" placeholder="Preferred color, trade-in unit, or downpayment budget..." class="w-full rounded-xl bg-obsidian/90 border border-white/15 px-4 py-2.5 text-sm focus:outline-none focus:border-gold-400 resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-bold text-sm hover:brightness-110 transition shadow-lg shadow-gold-500/20">
+            Generate Inquiry Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation & Send View -->
+      <div id="leadConfirmView" class="hidden space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold">Inquiry Ready!</h3>
+            <p class="text-xs text-gray-400">Send directly via your preferred app below.</p>
+          </div>
+        </div>
+
+        <pre id="formattedInquiry" class="glass rounded-2xl p-4 text-xs text-gray-200 whitespace-pre-wrap font-sans leading-relaxed border border-white/10"></pre>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a id="waSendBtn" href="#" target="_blank" rel="noopener" class="py-3 rounded-xl bg-emerald-500 text-obsidian font-bold text-xs flex items-center justify-center gap-1.5 hover:brightness-110 transition">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i> WhatsApp
+          </a>
+          <a href="viber://chat?number=%2B639175550192" class="py-3 rounded-xl bg-purple-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 hover:brightness-110 transition">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Viber
+          </a>
+          <button onclick="copyInquiryText()" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span id="copyBtnLabel">Copy Message</span>
+          </button>
+        </div>
+
+        <button onclick="resetLeadModal()" class="w-full text-xs text-gray-400 hover:text-gold-400 transition pt-1">
+          ← Edit inquiry details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-gold-500 text-obsidian text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition duration-300">
+    Saved!
+  </div>
+
+  <script>
+    // Vehicle Data (Realistic 2026 Micro-Showroom Lineup)
+    const vehicles = [
+      {
+        id: 'velox-rs',
+        name: 'Velox RS Turbo',
+        type: 'Sedan',
+        promo: 'Low DP',
+        promoClass: 'bg-gold-500 text-obsidian',
+        srp: 1125000,
+        engine: '1.5L Turbo',
+        trans: 'CVT AT',
+        seats: '5 Seater',
+        img: 'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: 'Obsidian Black', hex: '#18181b' },
+          { name: 'Crimson Red', hex: '#b91c1c' },
+          { name: 'Pearl White', hex: '#e5e7eb' },
+          { name: 'Metallic Silver', hex: '#9ca3af' }
+        ]
+      },
+      {
+        id: 'terra-xls',
+        name: 'Apex Terra XLS 4x2',
+        type: 'SUV',
+        promo: 'All-In Promo',
+        promoClass: 'bg-emerald-400 text-obsidian',
+        srp: 1795000,
+        engine: '2.8L Diesel',
+        trans: '6-Spd AT',
+        seats: '7 Seater',
+        img: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: 'Graphite Gray', hex: '#374151' },
+          { name: 'Champagne Gold', hex: '#d4af37' },
+          { name: 'Midnight Blue', hex: '#1e3a8a' },
+          { name: 'Arctic White', hex: '#f3f4f6' }
+        ]
+      },
+      {
+        id: 'titan-haul',
+        name: 'Titan Haul 4x4 AT',
+        type: 'Pickup',
+        promo: 'Hot Deal',
+        promoClass: 'bg-rose-500 text-white',
+        srp: 1640000,
+        engine: '2.4L Turbo Diesel',
+        trans: '6-Spd AT',
+        seats: '5 Seater',
+        img: 'https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: 'Desert Amber', hex: '#d97706' },
+          { name: 'Stealth Black', hex: '#111827' },
+          { name: 'Silver Frost', hex: '#94a3b8' }
+        ]
+      },
+      {
+        id: 'lumina-mpv',
+        name: 'Lumina Grand MPV',
+        type: 'MPV',
+        promo: 'All-In Promo',
+        promoClass: 'bg-emerald-400 text-obsidian',
+        srp: 1068000,
+        engine: '1.5L Dual VVT',
+        trans: 'AT',
+        seats: '7 Seater',
+        img: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: 'Titanium Silver', hex: '#6b7280' },
+          { name: 'Pearl White', hex: '#f9fafb' },
+          { name: 'Ruby Red', hex: '#991b1b' }
+        ]
+      },
+      {
+        id: 'aura-sedan',
+        name: 'Aura Prime 1.5 G',
+        type: 'Sedan',
+        promo: 'Low DP',
+        promoClass: 'bg-gold-500 text-obsidian',
+        srp: 898000,
+        engine: '1.5L Gas',
+        trans: 'CVT AT',
+        seats: '5 Seater',
+        img: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: 'Satin Black', hex: '#1f2937' },
+          { name: 'Sky Slate', hex: '#475569' },
+          { name: 'Pure White', hex: '#f3f4f6' }
+        ]
+      },
+      {
+        id: 'apex-summit',
+        name: 'Apex Summit HEV',
+        type: 'SUV',
+        promo: 'Hot Deal',
+        promoClass: 'bg-rose-500 text-white',
+        srp: 2150000,
+        engine: '2.0L Hybrid',
+        trans: 'e-CVT',
+        seats: '7 Seater',
+        img: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: 'Emerald Obsidian', hex: '#064e3b' },
+          { name: 'Pearl White', hex: '#f3f4f6' },
+          { name: 'Deep Bronze', hex: '#78350f' }
+        ]
+      }
+    ];
+
+    const phpFmt = new Intl.NumberFormat('en-PH', {
+      style: 'currency',
+      currency: 'PHP',
+      maximumFractionDigits: 0
+    });
+
+    let selectedTerm = 60;
+    let lastQuoteSummary = '';
+
+    // Initialize Toast Helper
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2400);
+    }
+
+    // 1. Real vCard (.vcf) Generator & Download
+    function downloadVCard() {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Reyes;Marco;;;',
+        'FN:Marco Reyes',
+        'ORG:Apex Motors Laguna',
+        'TITLE:Senior Automotive Sales Consultant',
+        'TEL;TYPE=CELL,VOICE:+639175550192',
+        'EMAIL:marco.reyes@apexmotors-demo.ph',
+        'ADR;TYPE=WORK:;;Calamba City;Laguna;;4027;Philippines',
+        'NOTE:Independent Automotive Sales Consultant - Fast Bank Approval & All-In Promos',
+        'END:VCARD'
+      ].join('\r\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Marco-Reyes-Automotive-Sales.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Contact card (.vcf) downloaded!');
+    }
+
+    // 2. Render Vehicle Showroom Grid
+    function renderVehicles(filter = 'All') {
+      const grid = document.getElementById('vehicleGrid');
+      const filtered = filter === 'All' ? vehicles : vehicles.filter(v => v.type === filter);
+
+      grid.innerHTML = filtered.map(v => `
+        <article class="car-card glass rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative h-52 overflow-hidden bg-carbon">
+            <img
+              src="${v.img}"
+              onerror="this.src='https://placehold.co/720x450/141923/F5C469?text=${encodeURIComponent(v.name)}'"
+              alt="${v.name}"
+              class="w-full h-full object-cover transition duration-500 hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-lg ${v.promoClass}">
+              ${v.promo}
+            </span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-medium bg-obsidian/70 backdrop-blur border border-white/15 text-gray-200">
+              ${v.type}
+            </span>
+            <!-- Subtle color accent bar -->
+            <div id="accent-${v.id}" class="absolute bottom-0 left-0 right-0 h-1 transition-colors duration-300" style="background:${v.colors[0].hex}"></div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-white leading-snug">${v.name}</h3>
+                  <div class="text-xs text-gray-400 mt-0.5">Color: <span id="colorName-${v.id}" class="text-gray-200 font-medium">${v.colors[0].name}</span></div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-[10px] uppercase tracking-wider text-gray-400">Starting SRP</div>
+                  <div class="font-display font-bold text-gold-400 text-base">${phpFmt.format(v.srp)}</div>
+                </div>
+              </div>
+
+              <!-- Interactive Color Swatch Picker -->
+              <div class="flex items-center gap-2">
+                ${v.colors.map((c, idx) => `
+                  <button
+                    type="button"
+                    aria-label="${c.name}"
+                    onclick="selectColor('${v.id}', '${c.name}', '${c.hex}', this)"
+                    class="w-6 h-6 rounded-full border-2 transition ${idx === 0 ? 'border-gold-400 scale-110' : 'border-white/25 hover:scale-110'}"
+                    style="background-color: ${c.hex};"
+                  ></button>
+                `).join('')}
+              </div>
+
+              <!-- Quick Specs -->
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-[11px] text-gray-300">
+                <div class="bg-white/5 rounded-lg px-2 py-1.5 text-center truncate">${v.engine}</div>
+                <div class="bg-white/5 rounded-lg px-2 py-1.5 text-center truncate">${v.trans}</div>
+                <div class="bg-white/5 rounded-lg px-2 py-1.5 text-center truncate">${v.seats}</div>
+              </div>
+            </div>
+
+            <button
+              onclick="prefillCalculator('${v.id}')"
+              class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-obsidian text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition"
+            >
+              <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+              Calculate Monthly
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function selectColor(id, colorName, hex, btn) {
+      document.getElementById(`colorName-${id}`).textContent = colorName;
+      document.getElementById(`accent-${id}`).style.backgroundColor = hex;
+      const siblings = btn.parentElement.querySelectorAll('button');
+      siblings.forEach(s => {
+        s.classList.remove('border-gold-400', 'scale-110');
+        s.classList.add('border-white/25');
+      });
+      btn.classList.add('border-gold-400', 'scale-110');
+      btn.classList.remove('border-white/25');
+    }
+
+    // Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap glass text-gray-300 hover:text-white transition';
+        });
+        btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-gold-500 text-obsidian shadow-lg shadow-gold-500/20 transition';
+        renderVehicles(btn.dataset.filter);
+      });
+    });
+
+    // 3. Amortization Calculator Logic
+    function populateSelects() {
+      const calcSelect = document.getElementById('calcVehicle');
+      const leadSelect = document.getElementById('leadUnit');
+      const options = vehicles.map(v => `<option value="${v.id}">${v.name} — ${phpFmt.format(v.srp)}</option>`).join('');
+      calcSelect.innerHTML = options + `<option value="custom">Custom Unit / SRP</option>`;
+      leadSelect.innerHTML = vehicles.map(v => `<option value="${v.name}">${v.name}</option>`).join('');
+      document.getElementById('calcPrice').value = vehicles[0].srp;
+    }
+
+    function prefillCalculator(id) {
+      const v = vehicles.find(x => x.id === id);
+      if (!v) return;
+      document.getElementById('calcVehicle').value = v.id;
+      document.getElementById('calcPrice').value = v.srp;
+      calculateAmortization();
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Loaded ${v.name} into calculator`);
+    }
+
+    function calculateAmortization() {
+      const srp = Math.max(0, Number(document.getElementById('calcPrice').value) || 0);
+      const dpPct = Number(document.getElementById('dpSlider').value);
+      const includeAllIn = document.getElementById('allInToggle').checked;
+
+      // Typical PH auto loan indicative add-on rate (p.a.)
+      const addOnRates = { 36: 0.088, 48: 0.093, 60: 0.098 };
+      const annualRate = addOnRates[selectedTerm] || 0.098;
+      const years = selectedTerm / 12;
+
+      const dpAmount = srp * (dpPct / 100);
+      const loanAmount = srp - dpAmount;
+      const totalInterest = loanAmount * annualRate * years;
+      const monthly = selectedTerm > 0 ? (loanAmount + totalInterest) / selectedTerm : 0;
+
+      // If all-in freebies are NOT included, show estimated misc fees added to cash-out
+      const estimatedMisc = includeAllIn ? 0 : 48000;
+      const totalCashOut = dpAmount + estimatedMisc;
+
+      document.getElementById('dpPercentLabel').textContent = `${dpPct}%`;
+      document.getElementById('outMonthly').textContent = phpFmt.format(Math.round(monthly));
+      document.getElementById('outDP').textContent = phpFmt.format(Math.round(totalCashOut));
+      document.getElementById('outLoan').textContent = phpFmt.format(Math.round(loanAmount));
+      document.getElementById('outSubNote').textContent = `for ${selectedTerm} months • est. ${(annualRate * 100).toFixed(1)}% p.a. add-on rate`;
+      document.getElementById('outFreebies').textContent = includeAllIn ? 'Included (FREE Promo)' : '+₱48,000 est. in cash-out';
+      document.getElementById('outFreebies').className = includeAllIn ? 'font-medium text-emerald-400' : 'font-medium text-amber-300';
+
+      const selectedText = document.getElementById('calcVehicle').selectedOptions[0].text.split('—')[0].trim();
+      lastQuoteSummary = `Quote Estimate: ${selectedText} (${phpFmt.format(srp)}) | ${dpPct}% DP (${phpFmt.format(Math.round(totalCashOut))}) | ${selectedTerm} mos. | Est. Monthly: ${phpFmt.format(Math.round(monthly))}`;
+    }
+
+    document.getElementById('calcVehicle').addEventListener('change', (e) => {
+      const v = vehicles.find(x => x.id === e.target.value);
+      if (v) document.getElementById('calcPrice').value = v.srp;
+      calculateAmortization();
+    });
+    document.getElementById('calcPrice').addEventListener('input', calculateAmortization);
+    document.getElementById('dpSlider').addEventListener('input', calculateAmortization);
+    document.getElementById('allInToggle').addEventListener('change', calculateAmortization);
+
+    document.querySelectorAll('.term-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedTerm = Number(btn.dataset.term);
+        document.querySelectorAll('.term-btn').forEach(b => {
+          b.className = 'term-btn py-3 rounded-xl glass text-sm font-semibold text-gray-300 hover:text-white transition';
+        });
+        btn.className = 'term-btn py-3 rounded-xl bg-gold-500 text-obsidian text-sm font-bold shadow-lg shadow-gold-500/20 transition';
+        calculateAmortization();
+      });
+    });
+
+    function sendQuoteToAgent() {
+      document.getElementById('leadNotes').value = lastQuoteSummary;
+      const selId = document.getElementById('calcVehicle').value;
+      const v = vehicles.find(x => x.id === selId);
+      if (v) document.getElementById('leadUnit').value = v.name;
+      openLeadModal();
+    }
+
+    // 5. Lead Capture Modal
+    function openLeadModal() {
+      const modal = document.getElementById('leadModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLeadModal() {
+      const modal = document.getElementById('leadModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function resetLeadModal() {
+      document.getElementById('leadFormView').classList.remove('hidden');
+      document.getElementById('leadConfirmView').classList.add('hidden');
+    }
+
+    document.getElementById('leadForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+      const date = document.getElementById('leadDate').value || 'Flexible';
+      const unit = document.getElementById('leadUnit').value;
+      const payment = document.getElementById('leadPayment').value;
+      const notes = document.getElementById('leadNotes').value.trim();
+
+      const message = [
+        `Hi Marco! I'd like to book a test drive / request a formal quote:`,
+        `• Name: ${name}`,
+        `• Mobile: ${phone}`,
+        `• Unit: ${unit}`,
+        `• Payment Mode: ${payment}`,
+        `• Preferred Date: ${date}`,
+        notes ? `• Details: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('formattedInquiry').textContent = message;
+      document.getElementById('waSendBtn').href = `https://wa.me/639175550192?text=${encodeURIComponent(message)}`;
+      document.getElementById('leadFormView').classList.add('hidden');
+      document.getElementById('leadConfirmView').classList.remove('hidden');
+      lucide.createIcons();
+    });
+
+    function copyInquiryText() {
+      const text = document.getElementById('formattedInquiry').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      document.getElementById('copyBtnLabel').textContent = 'Copied!';
+      showToast('Inquiry message copied!');
+      setTimeout(() => {
+        document.getElementById('copyBtnLabel').textContent = 'Copy Message';
+      }, 2000);
+    }
+
+    // Animated Counters
+    function runCounters() {
+      document.querySelectorAll('.counter').forEach(el => {
+        const target = Number(el.dataset.target);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 40));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = current;
+          }
+        }, 30);
+      });
+    }
+
+    // Scroll Reveal Observer
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('leadModal').addEventListener('click', (e) => {
+      if (e.target.id === 'leadModal') closeLeadModal();
+    });
+
+    // Boot App
+    window.addEventListener('DOMContentLoaded', () => {
+      populateSelects();
+      renderVehicles('All');
+      calculateAmortization();
+      runCounters();
+      initScrollReveal();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
